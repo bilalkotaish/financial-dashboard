@@ -381,7 +381,7 @@ const formatDate = (value) =>
     day: "numeric",
   });
 const KATSH_AIRTIME_CREDIT_RATE = 1.1;
-  const LBP_PER_USD_RATE = 89500;
+const LBP_PER_USD_RATE = 89500;
 const calculateKatshDrawerCredit = (entry) => {
   const isAirtimeSale =
     entry.kind === "recharge" &&
@@ -421,11 +421,7 @@ const calculateWhishDrawerDebitUsd = (entry) => {
 const addAccountMovements = (base, entries) => {
   const balances = { ...emptyAccounts, ...base };
   for (const entry of entries) {
-    if (
-      entry.debtStatus === "owed" ||
-      !(entry.account in balances)
-    )
-      continue;
+    if (entry.debtStatus === "owed" || !(entry.account in balances)) continue;
     if (entry.currency === "LBP") {
       const fundingUsd = Number(entry.lbpFundingUsd) || 0;
       if (fundingUsd > 0) {
@@ -796,13 +792,17 @@ function App() {
         updated = { ...result.entry, id: result.entry._id };
       } else {
         updated = { ...existing, debtStatus: "paid" };
-        if (Object.prototype.hasOwnProperty.call(existing, "katshDrawerCredit")) {
+        if (
+          Object.prototype.hasOwnProperty.call(existing, "katshDrawerCredit")
+        ) {
           updated.katshDrawerCredit = calculateKatshDrawerCredit(updated);
         }
         if (Object.prototype.hasOwnProperty.call(existing, "lbpFundingUsd")) {
           updated.lbpFundingUsd = calculateLbpFundingUsd(updated);
         }
-        if (Object.prototype.hasOwnProperty.call(existing, "whishDrawerDebitUsd")) {
+        if (
+          Object.prototype.hasOwnProperty.call(existing, "whishDrawerDebitUsd")
+        ) {
           updated.whishDrawerDebitUsd = calculateWhishDrawerDebitUsd(updated);
         }
         if (updated.currency === "LBP") {
@@ -833,11 +833,10 @@ function App() {
           setAccounts((current) => {
             const balances = {
               ...current,
-                [updated.account]: current[updated.account] + change,
+              [updated.account]: current[updated.account] + change,
             };
             balances.katsh_drawer += updated.katshDrawerCredit;
-            balances.whish_drawer -=
-              Number(updated.whishDrawerDebitUsd) || 0;
+            balances.whish_drawer -= Number(updated.whishDrawerDebitUsd) || 0;
             return balances;
           });
         }
@@ -1230,7 +1229,10 @@ function Overview({
   onSeeAll,
   onEditBalances,
 }) {
-  const totalBalance = Object.values(accounts).reduce((total, balance) => total + balance, 0);
+  const totalBalance = Object.values(accounts).reduce(
+    (total, balance) => total + balance,
+    0,
+  );
   const whishTotal =
     accounts.whish + accounts.whish_system + accounts.whish_drawer;
   const phoneServicesTotal =
@@ -1397,9 +1399,7 @@ function Overview({
           </div>
           <div className="account-total">
             <span>Total liquid assets</span>
-            <strong>
-              {money(totalBalance)}
-            </strong>
+            <strong>{money(totalBalance)}</strong>
           </div>
         </div>
       </section>
@@ -2194,8 +2194,7 @@ function DailyRecordsView({
           records.find((item) => item.businessDate === selectedDate) || null,
         records: records.filter((item) => item.businessDate.startsWith(month)),
         entries: entries.filter(
-          (entry) =>
-            businessDateOf(new Date(entry.createdAt)) === selectedDate,
+          (entry) => businessDateOf(new Date(entry.createdAt)) === selectedDate,
         ),
       });
       setHistoryError("");
@@ -2243,7 +2242,14 @@ function DailyRecordsView({
     return () => {
       active = false;
     };
-  }, [entries, isCurrentDate, records, selectedDate, session?.demo, session?.token]);
+  }, [
+    entries,
+    isCurrentDate,
+    records,
+    selectedDate,
+    session?.demo,
+    session?.token,
+  ]);
 
   const todayEntries = useMemo(
     () =>
@@ -2347,9 +2353,7 @@ function DailyRecordsView({
         <button
           className="outline-button"
           aria-label="Previous day"
-          onClick={() =>
-            setSelectedDate((date) => shiftBusinessDate(date, -1))
-          }
+          onClick={() => setSelectedDate((date) => shiftBusinessDate(date, -1))}
         >
           <ChevronLeft size={15} /> Previous day
         </button>
@@ -2369,9 +2373,7 @@ function DailyRecordsView({
           className="outline-button"
           aria-label="Next day"
           disabled={shiftBusinessDate(selectedDate, 1) > businessDate}
-          onClick={() =>
-            setSelectedDate((date) => shiftBusinessDate(date, 1))
-          }
+          onClick={() => setSelectedDate((date) => shiftBusinessDate(date, 1))}
         >
           Next day <ChevronRight size={15} />
         </button>
@@ -2643,7 +2645,9 @@ function HistoricalDayReview({ date, loading, error, record, entries }) {
     <>
       {!record ? (
         <section className="panel daily-history-empty">
-          <strong>No daily register was saved for {formatBusinessDate(date)}.</strong>
+          <strong>
+            No daily register was saved for {formatBusinessDate(date)}.
+          </strong>
           <span>
             {entries.length
               ? "Transactions for this date are still available below."
