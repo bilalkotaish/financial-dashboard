@@ -25,7 +25,7 @@ const port = Number(process.env.PORT) || 4000;
 const jwtSecret = process.env.JWT_SECRET;
 const clientOrigins = (
   process.env.CLIENT_ORIGIN ||
-  "https://financial-dashboard-omega-blush.vercel.app/"
+  "https://financial-dashboard-omega-blush.vercel.app/,http://localhost:5173"
 )
   .split(",")
   .map((origin) => origin.trim())
@@ -141,12 +141,10 @@ app.post("/api/auth/register", async (req, res, next) => {
       typeof password !== "string" ||
       password.length < 8
     ) {
-      return res
-        .status(400)
-        .json({
-          message:
-            "Enter a name, valid email, and password with at least 8 characters.",
-        });
+      return res.status(400).json({
+        message:
+          "Enter a name, valid email, and password with at least 8 characters.",
+      });
     }
     if (await User.exists({ email: email.toLowerCase().trim() })) {
       return res
@@ -160,17 +158,15 @@ app.post("/api/auth/register", async (req, res, next) => {
       passwordHash: await bcrypt.hash(password, 12),
     });
     const token = jwt.sign({ sub: user.id }, jwtSecret, { expiresIn: "12h" });
-    res
-      .status(201)
-      .json({
-        token,
-        user: {
-          id: user.id,
-          name: user.name,
-          businessName: user.businessName,
-          email: user.email,
-        },
-      });
+    res.status(201).json({
+      token,
+      user: {
+        id: user.id,
+        name: user.name,
+        businessName: user.businessName,
+        email: user.email,
+      },
+    });
   } catch (error) {
     next(error);
   }
@@ -232,12 +228,10 @@ app.patch(
     try {
       const balances = req.body?.openingBalances;
       if (!validBalances(balances)) {
-        return res
-          .status(400)
-          .json({
-            message:
-              "Enter a valid non-negative starting balance for each account.",
-          });
+        return res.status(400).json({
+          message:
+            "Enter a valid non-negative starting balance for each account.",
+        });
       }
       const updates = Object.fromEntries(
         Object.entries(balances).map(([account, amount]) => [
@@ -268,11 +262,9 @@ app.get("/api/entries", requireAuth, async (req, res, next) => {
         req.query.timezoneOffsetMinutes,
       );
       if (!validDate(req.query.date) || timezoneOffsetMinutes === null) {
-        return res
-          .status(400)
-          .json({
-            message: "Provide a valid business date and timezone offset.",
-          });
+        return res.status(400).json({
+          message: "Provide a valid business date and timezone offset.",
+        });
       }
       const start = dateStart(req.query.date, timezoneOffsetMinutes);
       filter.createdAt = {
@@ -331,12 +323,9 @@ app.post("/api/entries", requireAuth, async (req, res, next) => {
         (direction !== "in" ||
           !["transfer", "recharge", "bill"].includes(kind)))
     ) {
-      return res
-        .status(400)
-        .json({
-          message:
-            "Check the transaction type, account, amount, and commission.",
-        });
+      return res.status(400).json({
+        message: "Check the transaction type, account, amount, and commission.",
+      });
     }
     const entry = await Entry.create({
       userId: req.userId,
@@ -468,11 +457,9 @@ app.get("/api/daily-records", requireAuth, async (req, res, next) => {
       req.query.timezoneOffsetMinutes,
     );
     if (!validDate(businessDate) || timezoneOffsetMinutes === null) {
-      return res
-        .status(400)
-        .json({
-          message: "Provide a valid business date and timezone offset.",
-        });
+      return res.status(400).json({
+        message: "Provide a valid business date and timezone offset.",
+      });
     }
 
     const monthStart = `${businessDate.slice(0, 7)}-01`;
@@ -535,11 +522,9 @@ app.post("/api/daily-records/open", requireAuth, async (req, res, next) => {
       timezoneOffsetMinutes === null ||
       !completeBalances(countedBalances, { allowNegativeKatshReseller: true })
     ) {
-      return res
-        .status(400)
-        .json({
-          message: "Enter a valid date and counted balance for every account.",
-        });
+      return res.status(400).json({
+        message: "Enter a valid date and counted balance for every account.",
+      });
     }
     const existing = await DailyRecord.findOne({
       userId: req.userId,
@@ -557,12 +542,9 @@ app.post("/api/daily-records/open", requireAuth, async (req, res, next) => {
       .sort({ businessDate: -1 })
       .lean();
     if (previousAny?.status === "open") {
-      return res
-        .status(409)
-        .json({
-          message:
-            "Close the previous day’s register before opening a new one.",
-        });
+      return res.status(409).json({
+        message: "Close the previous day’s register before opening a new one.",
+      });
     }
 
     const { balances: openingExpected, previousRecord } =
@@ -590,11 +572,9 @@ app.post("/api/daily-records/close", requireAuth, async (req, res, next) => {
       !validDate(businessDate) ||
       !completeBalances(countedBalances, { allowNegativeKatshReseller: true })
     ) {
-      return res
-        .status(400)
-        .json({
-          message: "Enter a valid date and counted balance for every account.",
-        });
+      return res.status(400).json({
+        message: "Enter a valid date and counted balance for every account.",
+      });
     }
     const record = await DailyRecord.findOne({
       userId: req.userId,
