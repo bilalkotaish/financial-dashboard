@@ -367,41 +367,51 @@ td:first-child, th:first-child { padding-left: 2px; }
   .metric-value { font-size: 18px; }
 }
 @media (max-width: 860px) {
-  .sidebar { width: 248px; transform: translateX(-100%); transition: transform .22s ease; box-shadow: 12px 0 35px #1f233013; }
+  .sidebar { width: min(84vw, 300px); padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-100%); transition: transform .22s ease; box-shadow: 12px 0 35px #1f233013; }
   .sidebar.sidebar-open { transform: translateX(0); }
   .sidebar-scrim { display: block; position: fixed; z-index: 19; inset: 0; border: 0; background: #1718245c; }
   .mobile-close, .menu-button { display: inline-grid; }
   .mobile-close { margin-left: auto; }
-  .main-panel { margin-left: 0; }
+  .main-panel { min-width: 0; margin-left: 0; }
   .topbar { gap: 10px; }
   .breadcrumb { margin-right: auto; }
-  .overview-grid, .lower-grid { grid-template-columns: minmax(0, 1.25fr) minmax(250px, 1fr); }
+  .content-wrap { padding-right: clamp(20px, 4vw, 32px); padding-left: clamp(20px, 4vw, 32px); }
+  .overview-grid, .lower-grid, .reports-grid { grid-template-columns: minmax(0, 1fr); }
   .daily-columns { grid-template-columns: 1fr; }
   .login-layout { grid-template-columns: 1fr 360px; gap: 5%; }
   .login-page { padding-right: 5vw; padding-left: 5vw; }
 }
 @media (max-width: 680px) {
-  .topbar { height: 57px; padding: 0 14px; }
+  .topbar { position: sticky; top: 0; z-index: 15; height: 58px; padding: 0 14px; }
   .topbar-actions { gap: 7px; }
+  .menu-button, .top-avatar { width: 40px; height: 40px; }
+  .nav-item { min-height: 44px; }
   .date-pill { height: 30px; padding: 0 7px; font-size: 9px; }
   .date-pill svg { display: none; }
   .breadcrumb { gap: 6px; font-size: 10px; }
-  .content-wrap { padding: 25px 15px 17px; }
-  .page-heading { align-items: flex-start; margin-bottom: 18px; }
-  h1 { font-size: 21px; }
-  .page-heading p { max-width: 340px; line-height: 1.6; }
-  .page-heading > .primary-button { height: 34px; padding: 0 9px; font-size: 9px; }
+  .content-wrap { padding: 22px 16px calc(24px + env(safe-area-inset-bottom)); }
+  .page-heading { flex-wrap: wrap; align-items: flex-start; gap: 13px; margin-bottom: 18px; }
+  .page-heading > div { flex: 1 1 100%; }
+  h1 { font-size: clamp(21px, 6vw, 25px); }
+  .page-heading p { max-width: 440px; line-height: 1.6; font-size: 12px; }
+  .page-heading > .primary-button { width: 100%; min-height: 44px; padding: 0 12px; font-size: 12px; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-  .metric-card { min-height: 115px; padding: 12px; }
-  .metric-value { font-size: 18px; }
+  .metric-card { min-height: 120px; padding: 13px; }
+  .metric-top { font-size: 11px; }
+  .metric-value { font-size: 19px; }
   .metric-bottom { align-items: flex-start; flex-direction: column; gap: 5px; }
-  .overview-grid, .lower-grid, .reports-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+  .metric-bottom, .trend { font-size: 10px; }
+  .overview-grid, .lower-grid, .reports-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
   .daily-columns { grid-template-columns: 1fr; gap: 10px; }
   .daily-reminder { flex-wrap: wrap; }
   .daily-reminder-copy { min-width: calc(100% - 55px); }
   .daily-reminder .outline-button { margin-left: 45px; }
-  .daily-intro { flex-wrap: wrap; }
-  .daily-status { margin-left: 53px; }
+  .daily-intro { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start; gap: 12px; }
+  .daily-intro-icon { grid-column: 1; grid-row: 1; }
+  .daily-intro > div:nth-child(2) { grid-column: 2; grid-row: 1; min-width: 0; }
+  .daily-intro h2 { font-size: 15px; }
+  .daily-intro p { max-width: none; font-size: 11px; }
+  .daily-status { grid-column: 2; margin-left: 0; justify-self: start; }
   .daily-date-nav { flex-wrap: wrap; }
   .daily-date-nav label { flex: 1; min-width: 130px; }
   .daily-date-nav input { width: 100%; }
@@ -409,25 +419,46 @@ td:first-child, th:first-child { padding-left: 2px; }
   .balance-comparison { overflow-x: auto; }
   .balance-comparison-row.with-actual { min-width: 500px; }
   .balance-comparison-row:not(.with-actual) { min-width: 240px; }
-  .daily-form-footer { align-items: flex-end; }
-  .daily-form-footer > span { max-width: 140px; }
-  .panel { padding: 15px; }
+  .daily-form-footer { flex-wrap: wrap; align-items: center; }
+  .daily-form-footer > span { max-width: none; flex: 1 1 100%; font-size: 10px; }
+  .daily-form-footer > .primary-button { width: 100%; min-height: 44px; }
+  .panel { padding: 16px; border-radius: 12px; }
+  .panel-heading { gap: 10px; }
+  .panel-heading h2 { font-size: 15px; }
+  .panel-heading p { font-size: 11px; line-height: 1.5; }
   .flow-panel { min-height: 270px; }
   .accounts-panel { min-height: 260px; }
   .transactions-panel { min-height: 265px; }
   .insights-panel { min-height: 240px; }
-  .module-stats { gap: 8px; }
-  .module-stat { grid-template-columns: 29px 1fr; gap: 5px 7px; padding: 10px; font-size: 8px; }
+  .module-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .module-stat { grid-template-columns: 29px 1fr; gap: 5px 7px; padding: 12px; font-size: 10px; }
   .module-stat .metric-icon { width: 27px; height: 27px; }
-  .module-stat strong { font-size: 13px; }
-  .module-table-heading { align-items: flex-start; flex-direction: column; }
-  .table-actions { width: 100%; }
-  .search-field { flex: 1; }
-  .search-field input { width: 100%; }
+  .module-stat strong { font-size: 15px; }
+  .module-table-heading { align-items: stretch; flex-direction: column; }
+  .table-actions { width: 100%; flex-wrap: wrap; }
+  .search-field { min-width: 0; flex: 1 1 100%; }
+  .search-field input { width: 100%; min-width: 0; font-size: 16px; }
   .module-table-panel .table-scroll { margin-top: 4px; }
+  .table-scroll { -webkit-overflow-scrolling: touch; }
+  thead th { font-size: 9px; }
+  tbody td { font-size: 10px; }
+  .transaction-name strong { font-size: 10px; }
+  .transaction-name small { font-size: 9px; }
   .report-summary { grid-column: auto; }
-  .footer-note { gap: 8px; line-height: 1.5; }
-  .login-page { display: flex; flex-direction: column; min-height: 100vh; padding: 20px 20px 15px; }
+  .footer-note { flex-wrap: wrap; gap: 8px; line-height: 1.5; font-size: 9px; }
+  .modal-backdrop { align-items: end; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); }
+  .entry-modal { width: 100%; max-height: 94vh; max-height: 94dvh; padding: 20px 17px calc(17px + env(safe-area-inset-bottom)); border-radius: 16px 16px 12px 12px; }
+  .modal-heading { margin-bottom: 17px; }
+  .modal-heading h2 { font-size: 20px; }
+  .form-grid { gap: 14px 12px; }
+  .form-grid label, .login-form label { font-size: 12px; }
+  .form-grid input, .form-grid select { min-height: 44px; height: auto; padding: 9px 11px; font-size: 16px; }
+  .balance-input-grid input, .daily-note-label input, .daily-date-nav input, .login-form input { min-height: 44px; height: auto; font-size: 16px; }
+  .outline-button, .cancel-button { min-height: 42px; }
+  .daily-date-nav .text-button { min-height: 42px; }
+  .modal-actions { position: sticky; bottom: calc(-17px - env(safe-area-inset-bottom)); margin: 18px -17px calc(-17px - env(safe-area-inset-bottom)); padding: 13px 17px calc(17px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -8px 16px #fff; }
+  .modal-actions button { min-height: 44px; }
+  .login-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding: max(20px, env(safe-area-inset-top)) 20px max(15px, env(safe-area-inset-bottom)); }
   .login-brand { font-size: 18px; }
   .login-layout { width: min(410px, 100%); min-height: auto; grid-template-columns: 1fr; gap: 0; margin: auto; padding: 28px 0; }
   .login-story { display: none; }
@@ -437,10 +468,23 @@ td:first-child, th:first-child { padding-left: 2px; }
 }
 @media (max-width: 390px) {
   .notification-button { display: none; }
-  .metric-value { font-size: 16px; }
-  .metric-top { font-size: 9px; }
-  .metric-card { padding: 10px; }
+  .content-wrap { padding-right: 13px; padding-left: 13px; }
+  .topbar { padding-right: 10px; padding-left: 10px; }
+  .topbar-actions { gap: 5px; }
+  .date-pill { font-size: 8px; }
+  .metric-value { font-size: 17px; }
+  .metric-card { min-height: 116px; padding: 11px; }
   .metric-icon { width: 27px; height: 27px; }
   .form-grid { grid-template-columns: 1fr; }
   .form-wide { grid-column: auto; }
+  .modal-actions { gap: 7px; }
+  .modal-actions .primary-button, .modal-actions .cancel-button { flex: 1; padding-right: 8px; padding-left: 8px; }
+}
+@media (max-width: 350px) {
+  .metric-grid { grid-template-columns: 1fr; }
+  .metric-card { min-height: 108px; }
+  .module-stats { grid-template-columns: 1fr; }
+  .daily-date-nav .outline-button { flex: 1; }
+  .daily-date-nav .text-button { flex-basis: 100%; justify-content: center; }
+  .login-card { padding-right: 16px; padding-left: 16px; }
 }
